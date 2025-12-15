@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arbeitsblatt: Stoffe & Gemische</title>
+    <style>
+        /* Basis-Design und Typografie */
+        :root {
+            --primary-color: #007AFF; /* Apple Blue */
+            --secondary-color: #5856d6;
+            --success-color: #34c759;
+            --error-color: #ff3b30;
+            --bg-color: #f2f2f7;
+            --card-bg: #ffffff;
+            --text-color: #1c1c1e;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Karten-Design für Abschnitte */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .intro-text {
+            font-size: 1rem;
+            color: #444;
+        }
+
+        /* Aufgabe 1: Zuordnung (Dropdowns) */
+        .sorting-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        @media(min-width: 600px) {
+            .sorting-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .sort-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        select {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: white;
+            font-size: 16px; /* Verhindert Zoom auf iOS */
+        }
+
+        /* Aufgabe 2: Lückentext */
+        .cloze-text {
+            line-height: 2.2;
+        }
+
+        input.cloze-input {
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            background: transparent;
+            width: 120px;
+            text-align: center;
+            font-size: 16px;
+            color: var(--text-color);
+            padding: 0 5px;
+        }
+        
+        input.cloze-input:focus {
+            outline: none;
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .word-bank {
+            background: #eef;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .word-badge {
+            display: inline-block;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin: 4px;
+            border: 1px solid #ccf;
+        }
+
+        /* Aufgabe 3: Multiple Choice */
+        .mc-question {
+            margin-bottom: 15px;
+        }
+        .mc-option {
+            display: block;
+            margin: 8px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .mc-option:hover {
+            background: #eee;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        /* Footer & Button */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        button.main-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,122,255,0.3);
+            transition: transform 0.1s;
+        }
+
+        button.main-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Feedback Styles */
+        .correct-input {
+            border-color: var(--success-color) !important;
+            background-color: rgba(52, 199, 89, 0.1) !important;
+            color: #006400 !important;
+        }
+        
+        .wrong-input {
+            border-color: var(--error-color) !important;
+            background-color: rgba(255, 59, 48, 0.1) !important;
+        }
+
+        .feedback-msg {
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⚗️ Chemie Klasse 8</h1>
+        
+        <div class="card">
+            <h2>Thema: Stoffe und Stoffgemische</h2>
+            <p class="intro-text">
+                In der Chemie beschäftigen wir uns mit den Eigenschaften und der Umwandlung von Stoffen. 
+                Dabei unterscheiden wir grundsätzlich zwischen <b>Reinstoffen</b> (sie bestehen nur aus einer Teilchensorte) 
+                und <b>Stoffgemischen</b> (sie bestehen aus mindestens zwei verschiedenen Teilchensorten).
+                <br><br>
+                Gemische können weiter unterteilt werden in:
+                <ul>
+                    <li><b>Homogene Gemische:</b> Man sieht die Bestandteile <i>nicht</i> mit dem bloßen Auge (z.B. Salzwasser).</li>
+                    <li><b>Heterogene Gemische:</b> Man kann die Bestandteile erkennen (z.B. Müsli).</li>
+                </ul>
+                Bearbeite die folgenden Aufgaben, um dein Wissen zu testen!
+            </p>
+        </div>
+
+        <div class="card" id="task1">
+            <h2>1. Einordnen</h2>
+            <p>Entscheide für jeden Stoff, ob es sich um einen Reinstoff, ein homogenes oder ein heterogenes Gemisch handelt.</p>
+            
+            <div class="sorting-grid">
+                <div class="sort-item">
+                    <span>🪙 Goldbarren</span>
+                    <select data-answer="reinstoff">
+                        <option value="" selected disabled>Bitte wählen...</option>
+                        <option value="reinstoff">Reinstoff</option>
+                        <option value="homogen">Homogenes Gemisch</option>
+                        <option value="heterogen">Heterogenes Gemisch</option>
+                    </select>
+                </div>
+
+                <div class="sort-item">
+                    <span>🧃 Orangensaft (mit Fruchtfleisch)</span>
+                    <select data-answer="heterogen">
+                        <option value="" selected disabled>Bitte wählen...</option>
+                        <option value="reinstoff">Reinstoff</option>
+                        <option value="homogen">Homogenes Gemisch</option>
+                        <option value="heterogen">Heterogenes Gemisch</option>
+                    </select>
+                </div>
+
+                <div class="sort-item">
+                    <span>💨 Luft</span>
+                    <select data-answer="homogen">
+                        <option value="" selected disabled>Bitte wählen...</option>
+                        <option value="reinstoff">Reinstoff</option>
+                        <option value="homogen">Homogenes Gemisch</option>
+                        <option value="heterogen">Heterogenes Gemisch</option>
+                    </select>
+                </div>
+
+                <div class="sort-item">
+                    <span>🥗 Italienisches Dressing</span>
+                    <select data-answer="heterogen">
+                        <option value="" selected disabled>Bitte wählen...</option>
+                        <option value="reinstoff">Reinstoff</option>
+                        <option value="homogen">Homogenes Gemisch</option>
+                        <option value="heterogen">Heterogenes Gemisch</option>
+                    </select>
+                </div>
+
+                <div class="sort-item">
+                    <span>💧 Destilliertes Wasser</span>
+                    <select data-answer="reinstoff">
+                        <option value="" selected disabled>Bitte wählen...</option>
+                        <option value="reinstoff">Reinstoff</option>
+                        <option value="homogen">Homogenes Gemisch</option>
+                        <option value="heterogen">Heterogenes Gemisch</option>
+                    </select>
+                </div>
+
+                <div class="sort-item">
+                    <span>☕ Gefilterter Tee</span>
+                    <select data-answer="homogen">
+                        <option value="" selected disabled>Bitte wählen...</option>
+                        <option value="reinstoff">Reinstoff</option>
+                        <option value="homogen">Homogenes Gemisch</option>
+                        <option value="heterogen">Heterogenes Gemisch</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="task2">
+            <h2>2. Lückentext</h2>
+            <p>Setze die passenden Begriffe aus dem Wortspeicher in die Lücken ein.</p>
+            
+            <div class="word-bank">
+                <span class="word-badge">Siedepunkte</span>
+                <span class="word-badge">physikalische</span>
+                <span class="word-badge">Destillation</span>
+                <span class="word-badge">Teilchenmodell</span>
+            </div>
+
+            <p class="cloze-text">
+                Um Stoffgemische wieder in ihre Bestandteile zu zerlegen, nutzt man <input type="text" class="cloze-input" data-answer="physikalische"> Trennverfahren.
+                Ein bekanntes Verfahren ist die <input type="text" class="cloze-input" data-answer="destillation">, welche oft genutzt wird, um Alkohol und Wasser zu trennen.
+                Dieses Verfahren funktioniert, weil die Stoffe unterschiedliche <input type="text" class="cloze-input" data-answer="siedepunkte"> besitzen.
+                Um zu erklären, wie sich Stoffe vermischen, nutzen Chemiker oft das <input type="text" class="cloze-input" data-answer="teilchenmodell">.
+            </p>
+        </div>
+
+        <div class="card" id="task3">
+            <h2>3. Quiz: Trennverfahren</h2>
+            <p>Wähle die richtige Antwort aus.</p>
+
+            <div class="mc-question">
+                <p><b>Wie trennt man am besten Nudeln vom Kochwasser?</b></p>
+                <label class="mc-option"><input type="radio" name="q1" value="wrong"> Destillieren</label>
+                <label class="mc-option"><input type="radio" name="q1" value="correct"> Filtrieren / Sieben</label>
+                <label class="mc-option"><input type="radio" name="q1" value="wrong"> Eindampfen</label>
+            </div>
+
+            <div class="mc-question">
+                <p><b>Welche Eigenschaft wird beim "Eindampfen" von Salzwasser genutzt?</b></p>
+                <label class="mc-option"><input type="radio" name="q2" value="wrong"> Die unterschiedliche Dichte</label>
+                <label class="mc-option"><input type="radio" name="q2" value="wrong"> Der Magnetismus</label>
+                <label class="mc-option"><input type="radio" name="q2" value="correct"> Die unterschiedliche Siedetemperatur</label>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div id="result" class="score-display"></div>
+            <button class="main-btn" onclick="checkAll()">Ergebnisse prüfen</button>
+            <div id="feedback" class="feedback-msg"></div>
+        </div>
+    </div>
+
+    <script>
+        function checkAll() {
+            let score = 0;
+            let total = 0;
+
+            // Aufgabe 1: Dropdowns prüfen
+            const selects = document.querySelectorAll('select');
+            selects.forEach(select => {
+                total++;
+                // Reset styles
+                select.classList.remove('correct-input', 'wrong-input');
+                
+                if (select.value === select.dataset.answer) {
+                    score++;
+                    select.classList.add('correct-input');
+                } else {
+                    select.classList.add('wrong-input');
+                }
+            });
+
+            // Aufgabe 2: Lückentext prüfen
+            const inputs = document.querySelectorAll('.cloze-input');
+            inputs.forEach(input => {
+                total++;
+                input.classList.remove('correct-input', 'wrong-input');
+                
+                // Eingabe bereinigen (kleinschreiben, leerzeichen weg)
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    input.classList.add('correct-input');
+                } else {
+                    input.classList.add('wrong-input');
+                }
+            });
+
+            // Aufgabe 3: Multiple Choice prüfen
+            // Wir müssen hier pro Fragegruppe vorgehen
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            total++;
+            // Visuelles Feedback zurücksetzen
+            document.querySelectorAll('input[name="q1"]').forEach(el => el.parentElement.classList.remove('correct-input', 'wrong-input'));
+            
+            if (q1) {
+                if (q1.value === "correct") {
+                    score++;
+                    q1.parentElement.classList.add('correct-input');
+                } else {
+                    q1.parentElement.classList.add('wrong-input');
+                }
+            } else {
+                 // Nichts ausgewählt
+                 document.querySelector('.mc-question').classList.add('wrong-input');
+            }
+
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            total++;
+            document.querySelectorAll('input[name="q2"]').forEach(el => el.parentElement.classList.remove('correct-input', 'wrong-input'));
+
+            if (q2) {
+                if (q2.value === "correct") {
+                    score++;
+                    q2.parentElement.classList.add('correct-input');
+                } else {
+                    q2.parentElement.classList.add('wrong-input');
+                }
+            }
+
+            // Ergebnis anzeigen
+            const resultDiv = document.getElementById('result');
+            const feedbackDiv = document.getElementById('feedback');
+            
+            resultDiv.innerHTML = `Dein Ergebnis: ${score} von ${total} Punkten`;
+            
+            feedbackDiv.style.display = 'block';
+            if (score === total) {
+                feedbackDiv.innerText = "Fantastisch! Du hast alles richtig!";
+                feedbackDiv.style.color = "var(--success-color)";
+            } else if (score > total / 2) {
+                feedbackDiv.innerText = "Gut gemacht! Schau dir die roten Felder noch einmal an.";
+                feedbackDiv.style.color = "orange";
+            } else {
+                feedbackDiv.innerText = "Nicht aufgeben! Versuch es gleich noch einmal.";
+                feedbackDiv.style.color = "var(--error-color)";
+            }
+
+            // Scroll zum Ergebnis
+            resultDiv.scrollIntoView({behavior: "smooth"});
+        }
+    </script>
+
+</body>
+</html>
